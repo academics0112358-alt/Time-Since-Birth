@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LIFE CLOCK – Feel the weight and value of every second. A real-time visualization of the passage of your life." />
+  <title>LIFE CLOCK – The Passage of Time</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- REFLECTION MODE OVERLAY                                       -->
+  <!-- ============================================================ -->
+  <div id="reflectionOverlay" class="reflection-overlay hidden">
+    <button id="exitReflection" class="exit-reflection-btn" aria-label="Exit Reflection Mode">✕ EXIT</button>
+    <div class="reflection-seconds-wrapper">
+      <p class="reflection-label">SECONDS YOU HAVE LIVED</p>
+      <div id="reflectionSeconds" class="reflection-seconds">0</div>
+      <p class="reflection-sublabel">every one is gone forever</p>
+    </div>
+    <div id="reflectionQuote" class="reflection-quote"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ANIMATED BACKGROUND                                           -->
+  <!-- ============================================================ -->
+  <div class="bg-animation">
+    <div class="bg-orb orb1"></div>
+    <div class="bg-orb orb2"></div>
+    <div class="bg-orb orb3"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- HEADER                                                        -->
+  <!-- ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⏳</span>
+        <div>
+          <h1 class="logo-title">LIFE CLOCK</h1>
+          <p class="logo-subtitle">The Passage of Time</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button id="soundToggle" class="icon-btn" aria-label="Toggle Sound" title="Toggle ticking sound">
+          <span id="soundIcon">🔇</span>
+        </button>
+        <button id="reflectionBtn" class="icon-btn reflection-trigger" aria-label="Enter Reflection Mode" title="Reflection Mode">
+          <span>☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- MAIN CONTENT                                                  -->
+  <!-- ============================================================ -->
+  <main id="mainContent">
+
+    <!-- ── BIRTHDATE INPUT ── -->
+    <section id="inputSection" class="section input-section">
+      <div class="card input-card">
+        <h2 class="section-title">When did your journey begin?</h2>
+        <p class="section-sub">Enter your birthdate to start the clock.</p>
+        <div class="input-group">
+          <div class="input-field">
+            <label for="birthdateInput">📅 Birth Date</label>
+            <input type="date" id="birthdateInput" />
+          </div>
+          <div class="input-field">
+            <label for="birthtimeInput">🕐 Birth Time <span class="optional">(optional)</span></label>
+            <input type="time" id="birthtimeInput" value="00:00" />
+          </div>
+        </div>
+        <button id="startBtn" class="btn-primary">START MY CLOCK</button>
+      </div>
+    </section>
+
+    <!-- ── CLOCK DASHBOARD ── -->
+    <div id="clockDashboard" class="dashboard hidden">
+
+      <!-- EXACT AGE -->
+      <section class="section">
+        <h2 class="section-title">Your Age — Right Now</h2>
+        <div class="exact-age-grid">
+          <div class="age-unit">
+            <div id="ageYears" class="age-value">0</div>
+            <div class="age-label">Years</div>
+          </div>
+          <div class="age-unit">
+            <div id="ageMonths" class="age-value">0</div>
+            <div class="age-label">Months</div>
+          </div>
+          <div class="age-unit">
+            <div id="ageDays" class="age-value">0</div>
+            <div class="age-label">Days</div>
+          </div>
+          <div class="age-unit">
+            <div id="ageHours" class="age-value">0</div>
+            <div class="age-label">Hours</div>
+          </div>
+          <div class="age-unit">
+            <div id="ageMinutes" class="age-value">0</div>
+            <div class="age-label">Minutes</div>
+          </div>
+          <div class="age-unit glow-unit seconds-unit">
+            <div id="ageSeconds" class="age-value seconds-value">0</div>
+            <div class="age-label">Seconds</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOTAL LIVED -->
+      <section class="section">
+        <h2 class="section-title">Total Time Lived</h2>
+        <div class="totals-grid">
+          <div class="total-card">
+            <div id="totalYears" class="total-value">0</div>
+            <div class="total-label">Total Years</div>
+          </div>
+          <div class="total-card">
+            <div id="totalMonths" class="total-value">0</div>
+            <div class="total-label">Total Months</div>
+          </div>
+          <div class="total-card">
+            <div id="totalWeeks" class="total-value">0</div>
+            <div class="total-label">Total Weeks</div>
+          </div>
+          <div class="total-card">
+            <div id="totalDays" class="total-value">0</div>
+            <div class="total-label">Total Days</div>
+          </div>
+          <div class="total-card">
+            <div id="totalHours" class="total-value">0</div>
+            <div class="total-label">Total Hours</div>
+          </div>
+          <div class="total-card">
+            <div id="totalMinutes" class="total-value">0</div>
+            <div class="total-label">Total Minutes</div>
+          </div>
+          <div class="total-card total-seconds-card">
+            <div id="totalSeconds" class="total-value total-seconds-val">0</div>
+            <div class="total-label">Total Seconds</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIFE PROGRESS -->
+      <section class="section progress-section">
+        <h2 class="section-title">Life Progress</h2>
+        <p class="section-sub">Based on an average 80-year human lifespan</p>
+        <div class="progress-layout">
+          <!-- Circular Ring -->
+          <div class="ring-wrapper">
+            <svg class="progress-ring" viewBox="0 0 220 220" aria-label="Life progress ring">
+              <circle class="ring-bg" cx="110" cy="110" r="90" />
+              <circle id="ringProgress" class="ring-fill" cx="110" cy="110" r="90" />
+            </svg>
+            <div class="ring-center">
+              <div id="lifePercent" class="ring-percent">0%</div>
+              <div class="ring-percent-label">LIVED</div>
+            </div>
+          </div>
+          <!-- Bar + Stats -->
+          <div class="progress-stats">
+            <div class="progress-bar-wrapper">
+              <div class="progress-bar-labels">
+                <span>BIRTH</span>
+                <span id="barPercent">0%</span>
+                <span>80 YRS</span>
+              </div>
+              <div class="progress-bar-track">
+                <div id="progressBarFill" class="progress-bar-fill"></div>
+                <div id="progressBarMarker" class="progress-bar-marker"></div>
+              </div>
+            </div>
+            <div class="remaining-stats">
+              <div class="remaining-item">
+                <span class="remaining-label">Days Remaining</span>
+                <span id="remainDays" class="remaining-value">—</span>
+              </div>
+              <div class="remaining-item">
+                <span class="remaining-label">Weeks Remaining</span>
+                <span id="remainWeeks" class="remaining-value">—</span>
+              </div>
+              <div class="remaining-item">
+                <span class="remaining-label">Years Remaining</span>
+                <span id="remainYears" class="remaining-value">—</span>
+              </div>
+              <div class="remaining-item">
+                <span class="remaining-label">Seconds Remaining</span>
+                <span id="remainSeconds" class="remaining-value">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PSYCHOLOGICAL IMPACT -->
+      <section class="section impact-section">
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-icon">🧠</div>
+            <p id="impactPercent" class="impact-text">You have lived <strong>0%</strong> of an average human life.</p>
+          </div>
+          <div class="impact-card">
+            <div class="impact-icon">📅</div>
+            <p id="impactDaysLeft" class="impact-text">If you live to 80, you have approximately <strong>0 days</strong> remaining.</p>
+          </div>
+          <div class="impact-card impact-card--warn">
+            <div class="impact-icon">⚡</div>
+            <p class="impact-text">Time is moving whether you act or not.</p>
+          </div>
+          <div class="impact-card">
+            <div class="impact-icon">💀</div>
+            <p id="impactMoments" class="impact-text">You have <strong>0</strong> unrepeatable moments behind you.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MILESTONES -->
+      <section class="section milestones-section">
+        <h2 class="section-title">Life Milestones</h2>
+        <div id="milestonesGrid" class="milestones-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- QUOTES -->
+      <section class="section quotes-section">
+        <div class="quote-container" id="quoteContainer">
+          <div class="quote-mark">"</div>
+          <p id="quoteText" class="quote-text"></p>
+          <p id="quoteAuthor" class="quote-author"></p>
+          <div class="quote-dots" id="quoteDots"></div>
+        </div>
+      </section>
+
+      <!-- RESET -->
+      <section class="section reset-section">
+        <button id="resetBtn" class="btn-ghost">↩ Reset Birthdate</button>
+      </section>
+
+    </div><!-- /clockDashboard -->
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="site-footer">
+    <p>Every second counts. <span class="footer-accent">Make them count.</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
